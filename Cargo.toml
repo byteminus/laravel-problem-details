@@ -1,0 +1,16 @@
+[package]
+name = "laravel-problem-details"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Typed RFC 9457 problem responses for Laravel Rust applications"
+license = "MIT"
+repository = "https://github.com/byteminus/laravel-problem-details"
+readme = "README.md"
+keywords = ["laravel", "problem-details", "rfc9457", "http"]
+categories = ["web-programming"]
+
+[dependencies]
+laravel-rust = { version = "0.2", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
