@@ -51,13 +51,16 @@ impl Problem {
     }
 
     /// Specifies the problem type URI reference and its stable title.
+    ///
+    /// Using `about:blank` restores the title associated with the HTTP status.
     #[must_use]
     pub fn with_type(mut self, uri_reference: impl Into<String>, title: impl Into<String>) -> Self {
-        let uri_reference = uri_reference.into();
-        if uri_reference != "about:blank" {
-            self.problem_type = uri_reference;
-            self.title = title.into();
-        }
+        self.problem_type = uri_reference.into();
+        self.title = if self.problem_type == "about:blank" {
+            self.status_code().canonical_reason().unwrap_or("HTTP Error").into()
+        } else {
+            title.into()
+        };
         self
     }
 
@@ -94,15 +97,15 @@ impl Problem {
     pub fn into_laravel_error(self) -> laravel::Error {
         laravel::Error::new(self.status, self)
     }
+
+    fn status_code(&self) -> StatusCode {
+        StatusCode::from_u16(self.status).expect("Problem stores a valid HTTP status")
+    }
 }
 
 impl IntoResponse for Problem {
     fn into_response(self) -> Response {
-        let mut response = (
-            StatusCode::from_u16(self.status).expect("Problem stores a valid HTTP status"),
-            Json(self),
-        )
-            .into_response();
+        let mut response = (self.status_code(), Json(self)).into_response();
         response
             .headers_mut()
             .insert(header::CONTENT_TYPE, HeaderValue::from_static(PROBLEM_JSON));
