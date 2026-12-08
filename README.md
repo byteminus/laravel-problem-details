@@ -7,7 +7,7 @@ Return [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) JSON responses fr
 Requires Laravel Rust 0.2 and Rust 1.99 or later.
 
 ```sh
-cargo add laravel-problem-details --git https://github.com/byteminus/laravel-problem-details --tag v0.1.0
+cargo add laravel-problem-details --git https://github.com/byteminus/laravel-problem-details --tag v1.0.0
 ```
 
 ## Use in a Laravel app
