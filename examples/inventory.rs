@@ -21,6 +21,8 @@ fn main() -> ExitCode {
         .with_providers(|providers| {
             providers.add(ProblemDetailsProvider);
         })
-        .with_routing(|routing, _| routing.web(web))
+        .with_routing(|routing, _| {
+            routing.web(web);
+        })
         .run()
 }

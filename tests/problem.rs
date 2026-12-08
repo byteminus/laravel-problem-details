@@ -1,6 +1,7 @@
 use laravel::Application;
 use laravel::axum::http::StatusCode;
 use laravel::prelude::Router;
+use laravel::testing::MakesHttpRequests;
 use laravel_problem_details::{PROBLEM_JSON, Problem, ProblemDetailsProvider, ReservedMember};
 use serde_json::json;
 
@@ -47,7 +48,9 @@ fn create() -> Application {
         .with_providers(|providers| {
             providers.add(ProblemDetailsProvider);
         })
-        .with_routing(|routing, _| routing.web(web))
+        .with_routing(|routing, _| {
+            routing.web(web);
+        })
         .create()
 }
 
