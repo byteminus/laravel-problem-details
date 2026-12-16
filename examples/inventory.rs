@@ -7,7 +7,10 @@ use laravel_problem_details::{Problem, ProblemDetailsProvider};
 
 async fn inventory() -> laravel::Result<&'static str> {
     Err(Problem::new(StatusCode::CONFLICT)?
-        .with_type("https://example.com/problems/item-reserved", "Item reserved")
+        .with_type(
+            "https://example.com/problems/item-reserved",
+            "Item reserved",
+        )
         .with_detail("The item has already been reserved.")
         .into_laravel_error())
 }

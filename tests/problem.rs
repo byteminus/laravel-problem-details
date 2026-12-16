@@ -9,11 +9,16 @@ use serde_json::json;
 fn serializes_client_details_and_extensions() {
     let mut problem = Problem::new(StatusCode::UNPROCESSABLE_ENTITY)
         .unwrap()
-        .with_type("https://example.com/problems/invalid-address", "Invalid address")
+        .with_type(
+            "https://example.com/problems/invalid-address",
+            "Invalid address",
+        )
         .with_detail("A postcode is required.")
         .with_instance("/requests/42");
 
-    problem.insert_extension("field", json!("postcode")).unwrap();
+    problem
+        .insert_extension("field", json!("postcode"))
+        .unwrap();
     assert_eq!(
         problem.insert_extension("status", json!(200)),
         Err(ReservedMember("status".into()))
