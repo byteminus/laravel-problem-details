@@ -57,7 +57,10 @@ impl Problem {
     pub fn with_type(mut self, uri_reference: impl Into<String>, title: impl Into<String>) -> Self {
         self.problem_type = uri_reference.into();
         self.title = if self.problem_type == "about:blank" {
-            self.status_code().canonical_reason().unwrap_or("HTTP Error").into()
+            self.status_code()
+                .canonical_reason()
+                .unwrap_or("HTTP Error")
+                .into()
         } else {
             title.into()
         };
@@ -85,7 +88,10 @@ impl Problem {
         value: Value,
     ) -> Result<Option<Value>, ReservedMember> {
         let name = name.into();
-        if matches!(name.as_str(), "type" | "title" | "status" | "detail" | "instance") {
+        if matches!(
+            name.as_str(),
+            "type" | "title" | "status" | "detail" | "instance"
+        ) {
             return Err(ReservedMember(name));
         }
         Ok(self.extensions.insert(name, value))
@@ -127,7 +133,11 @@ pub struct InvalidStatus(pub StatusCode);
 
 impl fmt::Display for InvalidStatus {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(formatter, "problem responses require a 4xx or 5xx status, got {}", self.0)
+        write!(
+            formatter,
+            "problem responses require a 4xx or 5xx status, got {}",
+            self.0
+        )
     }
 }
 
@@ -150,8 +160,7 @@ pub struct ProblemDetailsProvider;
 
 impl ServiceProvider for ProblemDetailsProvider {
     fn register(&self, app: &mut Registrar) {
-        app.errors().render(|problem: &Problem, _, _| {
-            Some(problem.clone().into_response())
-        });
+        app.errors()
+            .render(|problem: &Problem, _, _| Some(problem.clone().into_response()));
     }
 }
